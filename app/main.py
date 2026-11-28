@@ -2,10 +2,12 @@
 
 import json
 import os
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, Header
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.db import Database
 from app.llm import IntentExtractor, build_extractor
@@ -26,6 +28,11 @@ def create_app(db_path: str | None = None, extractor: IntentExtractor | None = N
     )
     app = FastAPI(title="Refund Workflow Agent", version="0.1.0")
     app.state.orchestrator = orchestrator
+    app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
+
+    @app.get("/", include_in_schema=False)
+    def home() -> FileResponse:
+        return FileResponse(Path(__file__).parent / "static" / "index.html")
 
     @app.exception_handler(WorkflowNotFound)
     def _missing(_: object, __: WorkflowNotFound) -> JSONResponse:

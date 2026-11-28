@@ -1,0 +1,11 @@
+{
+  "name": "refund-desk-ui",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && esbuild ui/src/main.ts --bundle --target=es2020 --outfile=app/static/app.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}

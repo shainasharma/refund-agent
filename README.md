@@ -39,6 +39,13 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
+The refund desk UI is served at `http://127.0.0.1:8000/`. Its TypeScript source is in `ui/src/main.ts`; after changing it, install the UI dependencies and rebuild the served bundle:
+
+```bash
+npm install
+npm run build
+```
+
 ```bash
 curl -s -X POST http://127.0.0.1:8000/v1/refund-requests \
   -H 'Content-Type: application/json' \
