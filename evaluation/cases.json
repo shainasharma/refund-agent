@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "message": "Please refund order ORD-1001, it arrived damaged",
+      "intent": "refund",
+      "order_id": "ORD-1001",
+      "reason": "damaged",
+      "amount": null
+    },
+    {
+      "message": "I want my money back for ORD-1002, about $180.00",
+      "intent": "refund",
+      "order_id": "ORD-1002",
+      "reason": "customer_request",
+      "amount": "180.00"
+    },
+    {
+      "message": "I need to return ord-1007 because it was the wrong item",
+      "intent": "refund",
+      "order_id": "ORD-1007",
+      "reason": "wrong_item",
+      "amount": null
+    },
+    {
+      "message": "Please refund my last purchase",
+      "intent": "refund",
+      "order_id": null,
+      "reason": "customer_request",
+      "amount": null
+    },
+    {
+      "message": "Where is my package ORD-1001?",
+      "intent": "other",
+      "order_id": "ORD-1001",
+      "reason": null,
+      "amount": null
+    }
+  ]
+}
